@@ -1,0 +1,957 @@
+NGHIEN CUU CHI TIET 7 NGANH x 5 FLOW - UNG DUNG JOLY AI WORKFLOW AUTOMATION
+==============================================================================
+
+Tai lieu nay phan tich 35 luong quy trinh van hanh (Flow) cot loi cua 7 nganh kinh doanh thuc te.
+Moi Flow duoc trinh bay theo cau truc:
+  - Mo ta tinh huong thuc te
+  - Cac buoc thao tac truyen thong (khong co Joly)
+  - Cac buoc khi ap dung Joly AI (tu dong hoa)
+  - Ket qua do luong duoc (KPI)
+
+
+======================================================================
+NGANH 1: QUAN LY VAN HANH CAN HO / KHU DAN CU (SGTL)
+======================================================================
+Dac thu nganh: Xu ly khoi luong lon yeu cau nho le tu hang ngan cu dan moi ngay. Doi hoi toc do phan hoi nhanh, su chinh xac trong tinh phi va tinh minh bach trong giao tiep voi cu dan.
+
+----------------------------------------------------------------------
+FLOW 1.1: TIEP NHAN VA XU LY SU CO KY THUAT (Resident Incident Management)
+----------------------------------------------------------------------
+Tinh huong: Cu dan can ho B-1402 phat hien bon cau bi nghet luc 9 gio toi. Ho can bao su co va mong muon duoc xu ly trong ngay.
+
+Cach lam truyen thong (Khong co Joly):
+  Buoc 1 - Cu dan goi dien len Hotline Ban Quan Ly hoac nhan tin qua group Zalo chung cua toa nha.
+  Buoc 2 - Nhan vien le tan ghi lai thong tin su co vao so tay giay hoac file Excel tren may tinh.
+  Buoc 3 - Le tan goi dien thoai hoac su dung bo dam de lien lac voi ky thuat vien phu trach mang cap thoat nuoc.
+  Buoc 4 - Ky thuat vien di len can ho, kiem tra va sua chua.
+  Buoc 5 - Ky thuat vien quay lai van phong BQL bao mieng da sua xong hoac nhan tin vao group noi bo.
+  Buoc 6 - Cuoi ngay, giam sat truong tong hop lai xem su co nao da giai quyet, su co nao con ton dong.
+  Buoc 7 - Khong co ai bao lai cho cu dan la su co da duoc xu ly xong, cu dan phai tu goi lai hoi.
+
+Diem dau: Thong tin bi mat giua cac khau truyen mieng. Khong co log theo doi. Cu dan cam thay bi bo roi vi khong nhan duoc cap nhat.
+
+Khi ap dung Joly AI:
+  Buoc 1 - Cu dan nhan tin vao Zalo OA cua Toa nha: "Nha B-1402 bi nghet bon cau".
+  Buoc 2 - Joly AI doc hieu tin nhan, tu dong phan loai day la su co mang Cap Thoat Nuoc va danh muc Do khan cap Trung binh.
+  Buoc 3 - Joly tu dong tao mot Task (phieu su co) tren he thong quan ly noi bo (Trello, Google Sheet, hoac phan mem BQL tuy chon). Task ghi ro: Can ho B-1402, Loai su co Nghet bon cau, Thoi gian bao 21h00, Trang thai Chua xu ly.
+  Buoc 4 - Joly gui thong bao tu dong (push notification hoac tin nhan Zalo) den ky thuat vien phu trach mang Nuoc trong ca truc hom do. Noi dung chi ro dia chi can ho va mo ta su co.
+  Buoc 5 - Ky thuat vien den xu ly. Sau khi sua xong, ky thuat vien chup 1 tam anh ket qua gui len group noi bo hoac bam nut Xong tren he thong.
+  Buoc 6 - Joly nhan dien su co da duoc giai quyet, tu dong cap nhat trang thai Task thanh Da hoan thanh, luu anh chung cu.
+  Buoc 7 - Joly gui tu dong mot tin nhan tra loi cho cu dan B-1402: "Su co Nghet bon cau cua anh chi da duoc xu ly luc 22h30. Cam on anh chi da phan hoi!".
+
+KPI do luong:
+  - Thoi gian phan hoi trung binh giam tu 45 phut xuong con 2 phut (tu dong phan phoi task).
+  - 100 phan tram su co duoc luu vet, co anh chung cu.
+  - Muc do hai long cu dan tang do nhan duoc cap nhat trang thai su co.
+
+----------------------------------------------------------------------
+FLOW 1.2: TINH TOAN VA GUI THONG BAO PHI DICH VU HANG THANG (Monthly Fee Billing)
+----------------------------------------------------------------------
+Tinh huong: Moi thang, Ban Quan Ly phai tinh toan so tien phi dich vu gom phi quan ly, tien dien, tien nuoc, phi gui xe cho tung can ho roi gui thong bao den cu dan.
+
+Cach lam truyen thong:
+  Buoc 1 - Ke toan chup hoac ghi lai chi so dong ho dien va dong ho nuoc cua tung can ho.
+  Buoc 2 - Ke toan nhap chi so vao file Excel, doi chieu voi chi so thang truoc de tinh muc tieu thu.
+  Buoc 3 - Ke toan tinh tien dien, tien nuoc, cong them phi quan ly co dinh va phi gui xe de ra tong so tien phai nop cua tung ho.
+  Buoc 4 - Ke toan lam file PDF thong bao phi cho tung can ho, gom ten chu ho, so can ho, bang ke chi tiet, tong tien, han nop.
+  Buoc 5 - In giay thong bao, nhet vao khe cua tung can ho HOAC gui email thu cong tung cai mot.
+  Buoc 6 - Doi cu dan nop tien. Theo doi bang cach doi soat so du tai khoan ngan hang thu cong.
+  Buoc 7 - Nhac no cu dan chua nop bang cach goi dien hoac gui tin nhan rieng le.
+
+Diem dau: Quy trinh mat 2 den 3 ngay lao dong cho 1 nguoi ke toan. Sai sot khi nhap lieu do tinh tay. Cu dan phan nan khong biet phai nop bao nhieu, khong co link thanh toan tien loi.
+
+Khi ap dung Joly AI:
+  Buoc 1 - Quan ly ra lenh: "Joly, chot so phi dich vu thang 3 va gui cu dan".
+  Buoc 2 - Joly tu dong ket noi voi he thong dong ho dien nuoc thong minh (smart meter) hoac doc du lieu tu file Excel chi so da nhap san.
+  Buoc 3 - Joly tinh toan: Tien dien = (Chi so moi - Chi so cu) x Don gia bac thang. Tien nuoc = tuong tu. Cong phi quan ly va phi xe theo bang gia da cai dat san.
+  Buoc 4 - Joly tu dong tao bill (hoa don thong bao) cho tung can ho duoi dang tin nhan dep va ro rang, kem link thanh toan co QR Code dong (tich hop cong thanh toan nhu VNPay, Momo hoac chuyen khoan ngan hang).
+  Buoc 5 - Joly gui tin nhan thong bao phi den dung Zalo hoac Email cua chu ho da dang ky truoc do.
+  Buoc 6 - Joly tu dong theo doi trang thai thanh toan. Khi co so tien vao tai khoan khop voi bill, Joly danh dau Da thanh toan cho can ho do.
+  Buoc 7 - Den ngay thu 10, Joly gui tin nhac no tu dong den nhung ho chua nop. Den ngay thu 15, gui nhac no lan 2 voi noi dung nghiem khac hon.
+
+KPI do luong:
+  - Thoi gian lam bill giam tu 3 ngay xuong con 15 phut (Joly tinh toan va gui tu dong).
+  - Sai sot tinh toan giam ve 0 phan tram.
+  - Ty le thu phi dung han tang do cu dan nhan duoc link thanh toan tien loi ngay tren dien thoai.
+
+----------------------------------------------------------------------
+FLOW 1.3: DANG KY SU DUNG TIEN ICH (Booking BBQ, Ho boi, San Tennis)
+----------------------------------------------------------------------
+Tinh huong: Cu dan muon dat khu BBQ so 1 vao toi thu Bay tuan nay de to chuc sinh nhat.
+
+Cach lam truyen thong:
+  Buoc 1 - Cu dan xuong sanh le tan de dang ky truc tiep hoac goi dien.
+  Buoc 2 - Le tan mo so dang ky (so giay hoac file Excel) kiem tra xem khung gio do con trong khong.
+  Buoc 3 - Le tan kiem tra xem can ho nay da dong phi quan ly chua (dieu kien bat buoc tai nhieu chung cu).
+  Buoc 4 - Neu du dieu kien, le tan ghi vao so va xac nhan bang mieng voi cu dan.
+  Buoc 5 - Le tan phai nho bao lai cho doi Bao ve sanh de ho tro cu dan vao khung gio dat.
+  Buoc 6 - Thuong xuyen xay ra tinh trang 2 ho dat trung gio vi le tan quen cap nhat so.
+
+Diem dau: Cu dan phai di xuong sanh hoac goi dien nhieu lan. Trung lich dat. Khong co he thong xac nhan tu dong.
+
+Khi ap dung Joly AI:
+  Buoc 1 - Cu dan nhan tin: "Cho dang ky khu BBQ so 1 toi thu Bay tuan nay, tu 18h den 21h".
+  Buoc 2 - Joly kiem tra lich trong theo thoi gian thuc tren Google Calendar hoac he thong booking noi bo.
+  Buoc 3 - Joly kiem tra co can ho dang ky co no dong phi quan ly khong.
+  Buoc 4 - Neu du dieu kien (lich trong va khong no phi), Joly xac nhan ngay: "Da dat thanh cong khu BBQ so 1 cho can ho A-2201, ngay thu Bay 18h-21h. Chuc anh chi co buoi toi vui ve!".
+  Buoc 5 - Joly tu dong block khung gio do tren lich chung cua BQL de tranh dat trung.
+  Buoc 6 - Joly gui thong bao tu dong cho doi Bao ve sanh: "Toi thu Bay 18h-21h, can ho A-2201 su dung khu BBQ so 1, ho tro mo cua va giao khu vuc".
+
+KPI do luong:
+  - Xoa bo hoan toan tinh trang dat trung lich.
+  - Cu dan dat tien ich 24/7 qua dien thoai ma khong can xuong sanh.
+  - Giam tai cho le tan, giai phong ho lam viec khac.
+
+----------------------------------------------------------------------
+FLOW 1.4: CHUYEN DO DAC RA VAO (Move-in / Move-out Registration)
+----------------------------------------------------------------------
+Tinh huong: Cu dan vua mua can ho moi va can chuyen do vao ngay thu Hai tuan sau. Can dang ky truoc de xe tai duoc vao ham.
+
+Cach lam truyen thong:
+  Buoc 1 - Cu dan len van phong BQL lay form giay dang ky chuyen do.
+  Buoc 2 - Cu dan dien thong tin: ngay gio chuyen, so luong xe, bien so xe tai.
+  Buoc 3 - BQL xem xet co phu hop quy dinh khong (vi du khong chuyen do vao Chu nhat hoac sau 20h).
+  Buoc 4 - BQL ky duyet va phat giay xac nhan cho cu dan.
+  Buoc 5 - Cu dan mang giay xac nhan xuong cho bao ve xem khi xe tai den.
+  Buoc 6 - Bao ve doi chieu bang tay: xem giay, kiem tra bien so xe, cho xe vao.
+  Buoc 7 - Khong co log dien tu nao ghi lai su kien nay.
+
+Diem dau: Nhieu buoc giay to. Cu dan phai di lai nhieu lan. Bao ve kho doi chieu khi khong co giay or giay bi mat.
+
+Khi ap dung Joly AI:
+  Buoc 1 - Cu dan dien form dang ky online (form ngan gon tren dien thoai) do Joly cung cap link.
+  Buoc 2 - Joly tu dong kiem tra quy dinh: Ngay chuyen co phai Chu nhat khong? Gio chuyen co sau 20h khong? So luong xe co vuot qua quy dinh khong?
+  Buoc 3 - Neu hop le, Joly tu dong phe duyet va cap mot ma QR Code thoi han 1 ngay gui ve Zalo cua cu dan.
+  Buoc 4 - Xe tai den cong toa nha, bao ve chi can quet ma QR bang dien thoai de xac nhan. He thong tu dong ghi nhan thoi gian xe vao.
+  Buoc 5 - Khi xe ra, bao ve quet lai ma QR. He thong ghi nhan thoi gian xe ra va tu dong dong phien dang ky.
+  Buoc 6 - Toan bo log (thoi gian vao ra, bien so xe, can ho lien quan) duoc luu tru dien tu trong he thong.
+
+KPI do luong:
+  - Loai bo 100 phan tram giay to vat ly.
+  - Thoi gian phe duyet giam tu nua ngay (cho BQL ky) xuong con 30 giay (tu dong).
+  - Bao ve kiem soat nhanh va chinh xac hon nho quet QR.
+
+----------------------------------------------------------------------
+FLOW 1.5: BAO CAO VAN HANH CUOI NGAY (Daily Operations Report)
+----------------------------------------------------------------------
+Tinh huong: Moi ngay luc 17h, Truong Ban Quan Ly can biet tinh hinh tong quat: bao nhieu su co phat sinh, bao nhieu tien thu duoc, co su kien an ninh bat thuong nao khong.
+
+Cach lam truyen thong:
+  Buoc 1 - Giam sat truong gom so lieu tu bo phan Ky thuat: so su co phat sinh, so su co da giai quyet.
+  Buoc 2 - Gom so lieu tu bo phan Ke toan: so tien phi dich vu thu duoc trong ngay, so can ho con no.
+  Buoc 3 - Gom so lieu tu bo phan Bao ve: co su kien an ninh nao bat thuong khong, so xe ra vao.
+  Buoc 4 - Giam sat truong ngoi tong hop lai thanh 1 ban bao cao tren Word hoac Excel.
+  Buoc 5 - Gui ban bao cao len Group Zalo cua Ban Giam doc hoac in ra de hop cuoi ngay.
+
+Diem dau: Mat 1 den 2 tieng moi ngay chi de gom so lieu va viet bao cao. Bao cao thuong bi tre, den 19h-20h moi xong. Du lieu phu thuoc vao viec moi bo phan co bao dung va day du khong.
+
+Khi ap dung Joly AI:
+  Buoc 1 - Deu dan luc 17h00 hang ngay, Joly tu dong quet toan bo du lieu tu cac nguon: He thong Task su co (bao nhieu phieu mo, bao nhieu phieu dong). He thong thu phi (tong tien thu trong ngay, so ho con no). He thong Bao ve (log ra vao, su kien bat thuong).
+  Buoc 2 - Joly tong hop va duc ket thanh mot ban tom tat ngan gon, de doc, bao gom: Tong su co phat sinh hom nay va ty le giai quyet. Tong tien thu duoc va ty le thu so voi ke hoach. Cac ngoai le an ninh (neu co).
+  Buoc 3 - Joly gui ban bao cao nay thang vao Group Zalo cua Giam doc van hanh hoac qua email.
+  Buoc 4 - Neu co bat thuong nghiem trong (vi du su co chua giai quyet qua 24 gio hoac su kien an ninh cap do cao), Joly gui canh bao rieng ngay lap tuc, khong doi den 17h.
+
+KPI do luong:
+  - Thoi gian lam bao cao giam tu 2 tieng xuong con 0 phut (tu dong hoan toan).
+  - Bao cao luon dung gio 17h00, khong bao gio tre.
+  - Giam doc nhan duoc du lieu thuc te tu he thong, khong phai qua lop trung gian lam dep so lieu.
+
+
+======================================================================
+NGANH 2: CONG TY BAO VE (SGTL)
+======================================================================
+Dac thu nganh: Nhan su bien dong cao, nhieu ca kip, phan tan tai nhieu muc tieu (toa nha, cong truong, su kien). Can kiem soat cham cong chinh xac va phan ung nhanh voi su co.
+
+----------------------------------------------------------------------
+FLOW 2.1: TUYEN DUNG VA ONBOARDING TU QUY MO LON (Mass Recruitment)
+----------------------------------------------------------------------
+Tinh huong: Cong ty vua trung thau bao ve cho 1 trung tam thuong mai moi, can tuyen gap 30 bao ve trong 2 tuan.
+
+Cach lam truyen thong:
+  Buoc 1 - HR dang bai tuyen dung tren Facebook, Zalo va cac group viec lam.
+  Buoc 2 - Ung vien goi dien hoac nhan tin hoi thong tin. HR phai tra loi tung nguoi mot.
+  Buoc 3 - HR hen lich phong van, nhieu ung vien quen hoac khong den.
+  Buoc 4 - Phong van truc tiep, hoi cac thong tin co ban: tuoi, chieu cao, can nang, kinh nghiem.
+  Buoc 5 - Ung vien dat yeu cau thi HR nhap thong tin vao file Excel.
+  Buoc 6 - HR lien he lai ung vien dat de hen ngay di lam, huong dan thu tuc giay to.
+  Buoc 7 - Cap phat dong phuc, the bao ve, phan cong muc tieu lam viec.
+
+Diem dau: Quy trinh mat 3 den 5 ngay cho moi dot tuyen. HR qua tai vi phai tra loi hang tram tin nhan giong nhau. Mat ung vien vi phan hoi cham.
+
+Khi ap dung Joly AI:
+  Buoc 1 - Ung vien bam vao quang cao tren Facebook va bat dau chat voi Joly AI tren Messenger hoac Zalo.
+  Buoc 2 - Joly dong vai tro phong van vien so bo tu dong: hoi ung vien ve tuoi, chieu cao, can nang, kinh nghiem lam bao ve, lich lam viec mong muon. Tat ca dien ra bang hoi thoai tu nhien.
+  Buoc 3 - Joly tu dong cham diem ung vien dua tren tieu chi da cai dat (vi du: nam, tu 20 den 45 tuoi, cao tren 1m65, khong tien an tien su).
+  Buoc 4 - Ung vien dat diem, Joly tu dong: Luu thong tin vao CRM tuyen dung. Gui tin nhan xac nhan cho ung vien. Len lich hen phong van truc tiep hoac di lam thu.
+  Buoc 5 - Ung vien khong dat, Joly gui tin nhan tu choi lich su va luu ho so de lien he lai khi co vi tri phu hop.
+
+KPI do luong:
+  - Thoi gian sang loc ung vien giam tu 3 ngay xuong con 3 phut (tu dong).
+  - Ty le ung vien bo cuoc giam vi duoc phan hoi ngay lap tuc 24/7.
+  - HR chi can phong van truc tiep nhung ung vien da qua vong loc cua Joly.
+
+----------------------------------------------------------------------
+FLOW 2.2: SAP CA VA DIEU DONG (Shift Scheduling and Dispatch)
+----------------------------------------------------------------------
+Tinh huong: Cong ty co 200 bao ve phan bo tai 15 muc tieu khac nhau. Moi tuan phai len lich truc cho tung nguoi, xu ly nghi phep, doi ca, tang cuong.
+
+Cach lam truyen thong:
+  Buoc 1 - Doi truong tai moi muc tieu len lich truc bang Excel cho tuan tiep theo.
+  Buoc 2 - Gui lich cho Giam doc van hanh duyet bang Zalo hoac email.
+  Buoc 3 - Giam doc kiem tra xem co bi trung nguoi, thieu nguoi hoac vi pham quy dinh nghi bu khong.
+  Buoc 4 - Khi co nhan su xin nghi dot xuat, Doi truong phai goi dien lien he tung nguoi de tim nguoi thay.
+  Buoc 5 - Cap nhat lai lich truc va thong bao den cac ben lien quan.
+
+Diem dau: Toan bo quy trinh phu thuoc vao 1 nguoi (Doi truong). Lun trot khi doi truong nghi. Kho nhin thay buc tranh tong the nhan su toan cong ty.
+
+Khi ap dung Joly AI:
+  Buoc 1 - Joly du lieu luat lao dong (quy dinh nghi bu, so gio lam toi da, nghi phep nam) va thong tin nang luc tung bao ve (chung chi, kinh nghiem, muc tieu phu hop).
+  Buoc 2 - Joly tu dong goi y lich truc toi uu cho tung muc tieu dua tren: So luong bao ve can thiet theo hop dong. Quy dinh nghi bu (ai da lam dem 3 ngay lien tiep thi phai nghi). Nang luc (muc tieu can bao ve co vu trang thi chi phan bao ve co chung chi).
+  Buoc 3 - Giam doc van hanh xem xet lich goi y cua Joly, chinh sua neu can va phe duyet.
+  Buoc 4 - Joly gui thong bao lich truc den tung bao ve qua Zalo: "Tuan nay anh truc tai Trung tam Thuong mai ABC, ca dem tu 18h den 6h, cac ngay Thu 2 Thu 3 Thu 4".
+  Buoc 5 - Khi co nguoi xin nghi dot xuat, Joly tu dong tim nguoi thay the gan nhat (theo vi tri dia ly va lich ranh) va gui de nghi doi ca.
+
+KPI do luong:
+  - Thoi gian len lich giam tu 4 tieng xuong con 20 phut.
+  - Loai bo tinh trang trung ca hoac thieu nguoi.
+  - Giam doc nhin duoc tong quan nhan su toan cong ty tren 1 man hinh.
+
+----------------------------------------------------------------------
+FLOW 2.3: CHAM CONG THONG MINH (Smart Attendance with Face and GPS)
+----------------------------------------------------------------------
+Tinh huong: Bao ve den muc tieu lam viec, can xac nhan da co mat dung gio dung dia diem.
+
+Cach lam truyen thong:
+  Buoc 1 - Bao ve den muc tieu, ky ten vao so truc.
+  Buoc 2 - Hoac bao ve gui tin nhan vao group Zalo cua Doi: "Em da den muc tieu".
+  Buoc 3 - Doi truong xac nhan bang mat hoac khong xac nhan.
+  Buoc 4 - Cuoi thang, ke toan tong hop cham cong tu so truc giay hoac tu tin nhan Zalo.
+  Buoc 5 - De xay ra gian lan: bao ve nho dong nghiep ky ho, hoac gui tin nhan Zalo nhung chua thuc su den.
+
+Diem dau: Khong co bang chung xac thuc. Gian lan cham cong pho bien. Ke toan mat nhieu ngay de doi soat.
+
+Khi ap dung Joly AI:
+  Buoc 1 - Bao ve den muc tieu, mo app hoac Zalo Mini App, chup anh Selfie.
+  Buoc 2 - Joly dung AI nhan dien khuon mat (Face Recognition) de xac nhan dung nguoi.
+  Buoc 3 - Dong thoi Joly doc vi tri GPS cua dien thoai de xac nhan bao ve dang o dung muc tieu (sai so cho phep 50 met).
+  Buoc 4 - Neu khuon mat khop va vi tri dung, Joly tu dong tick Da Check-in vao bang cong dien tu, ghi nhan thoi gian chinh xac den tung phut.
+  Buoc 5 - Neu bao ve di tre qua 15 phut so voi gio bat dau ca, Joly tu dong gui canh bao cho Doi truong va Giam doc van hanh.
+  Buoc 6 - Cuoi thang, Joly tu dong xuat bang cham cong tong hop cho ke toan, khong can doi soat thu cong.
+
+KPI do luong:
+  - Loai bo 100 phan tram gian lan cham cong.
+  - Ke toan tiet kiem 2 den 3 ngay moi thang khong con phai doi soat bang cong.
+  - Du lieu cham cong chinh xac den tung phut, co anh minh chung.
+
+----------------------------------------------------------------------
+FLOW 2.4: TUAN TRA TU DONG BANG CHECKPOINT (Patrol Verification)
+----------------------------------------------------------------------
+Tinh huong: Bao ve phai tuan tra quanh khu vuc muc tieu moi 2 tieng mot lan theo lo trinh quy dinh.
+
+Cach lam truyen thong:
+  Buoc 1 - Bao ve cam gay tuan tra co gan chip RFID, di qua tung tram quet.
+  Buoc 2 - Du lieu chi duoc trut ra may tinh cuoi thang de kiem tra.
+  Buoc 3 - Trong thoi gian thuc, khong ai biet bao ve co dang tuan tra hay dang nam ngu.
+  Buoc 4 - Gay tuan tra hay bi hu, mat, phi thay the cao.
+
+Diem dau: Khong giam sat duoc thoi gian thuc. Du lieu chi co sau 1 thang. Thiet bi dat tien de mat va hu.
+
+Khi ap dung Joly AI:
+  Buoc 1 - Tai moi tram tuan tra (cong chinh, tang ham, tang thuong), dan 1 ma QR Code (chi phi gan nhu bang 0).
+  Buoc 2 - Bao ve di tuan tra, dung dien thoai quet QR tai moi tram. Joly ghi nhan: Ai quet, o tram nao, luc may gio.
+  Buoc 3 - Joly theo doi thoi gian thuc. Neu phat hien 2 tieng troi qua ma khong co log tuan tra nao, Joly lap tuc gui canh bao notification den dien thoai cua Chi huy truong muc tieu.
+  Buoc 4 - Joly tao bao cao tuan tra hang ngay tu dong: so vong tuan tra da thuc hien, thoi gian chinh xac, cac diem bat thuong.
+
+KPI do luong:
+  - Giam sat tuan tra thoi gian thuc thay vi doi 1 thang.
+  - Chi phi thiet bi gan nhu bang 0 (chi can in QR Code).
+  - Canh bao tu dong khi bao ve bo tuan tra.
+
+----------------------------------------------------------------------
+FLOW 2.5: TAI KY HOP DONG VA BAO CAO SLA DINH KY (Contract Renewal and SLA Reporting)
+----------------------------------------------------------------------
+Tinh huong: Hop dong bao ve voi khach hang A sap het han trong 30 ngay. Can chuan bi bao cao thanh tich de thuyet phuc khach hang tai ky va tang gia.
+
+Cach lam truyen thong:
+  Buoc 1 - Giam doc kinh doanh tu nho hoac ghi vao lich hen.
+  Buoc 2 - Khi gan den han, Giam doc hoi Doi truong ve tinh hinh van hanh de viet bao cao.
+  Buoc 3 - Doi truong nho lai nhung gi minh nho, viet ra giay hoac email.
+  Buoc 4 - Giam doc tu tong hop thanh bao cao de gui khach hang.
+  Buoc 5 - Thuong la lam voi, khong co so lieu cu the, khach hang khong an tuong.
+
+Diem dau: Quen ngay het han hop dong (mat khach). Khong co du lieu cu the de chung minh gia tri dich vu. Khong co co so de de xuat tang gia.
+
+Khi ap dung Joly AI:
+  Buoc 1 - 30 ngay truoc khi hop dong het han, Joly tu dong gui nhac nho cho Giam doc kinh doanh: "Hop dong voi khach hang A con 30 ngay het han. Chuan bi tai lieu tai ky".
+  Buoc 2 - Joly tu dong xuat bao cao thanh tich 365 ngay qua: Tong so su co da xu ly an toan: 500 vu. Ty le cham cong dung gio: 98.5 phan tram. Ty le tuan tra day du: 99.2 phan tram. So lan phan ung su co khan cap: 12 lan, trung binh 4 phut den hien truong.
+  Buoc 3 - Joly tu dong soan san 1 email chuyen nghiep gui khach hang, dinh kem bao cao va de xuat gia moi (neu co).
+  Buoc 4 - Giam doc kinh doanh chi can xem qua, chinh sua neu can va bam Gui.
+
+KPI do luong:
+  - Ty le quen het han hop dong giam ve 0.
+  - Bao cao co so lieu cu the, thuc te, thuyet phuc.
+  - Tang kha nang tai ky va co co so de dieu chinh gia dich vu tang.
+
+
+======================================================================
+NGANH 3: CONG TY VE SINH CANH QUAN (SGT)
+======================================================================
+Dac thu nganh: Su dung luong lon nhan cong tay chan, yeu cau cao ve nghiem thu bang hinh anh va quan ly kho vat lieu hoa chat.
+
+----------------------------------------------------------------------
+FLOW 3.1: LEN LICH DINH KY VA DIEU PHOI NHAN SU (Scheduling and Dispatch)
+----------------------------------------------------------------------
+Tinh huong: Hang thang can ve sinh kinh toa nha A va cat co khu B. Phai phan cong dung so luong cong nhan, dung dung cu va dung thoi gian.
+
+Cach lam truyen thong:
+  Buoc 1 - Truong team xem lich hop dong de biet thang nay phai lam nhung gi.
+  Buoc 2 - Kiem tra nhan su ranh vao ngay du kien.
+  Buoc 3 - Goi dien hoac nhan tin tung nguoi de phan cong.
+  Buoc 4 - Liet ke dung cu va hoa chat can mang theo, bao tung nguoi tu chuan bi.
+  Buoc 5 - Ngay lam viec, co nguoi quen mang dung cu, phai quay ve kho lay, mat thoi gian.
+
+Diem dau: Dieu phoi bang mieng de sai sot. Nhan su quen lich. Khong kiem soat duoc dung cu.
+
+Khi ap dung Joly AI:
+  Buoc 1 - Quan ly go lenh: "Joly, len lich ve sinh kinh khu B ngay thu Tu tuan nay, can 5 cong nhan".
+  Buoc 2 - Joly quet lich CRM tim khung trong, kiem tra nhan su ranh vao ngay do.
+  Buoc 3 - Joly tu dong phan cong 5 nhan su cu the, gui thong bao lich lam viec qua Zalo kem dia chi muc tieu.
+  Buoc 4 - Joly dinh kem danh sach dung cu can mang theo (may lau kinh, day an toan, hoa chat X1) dua tren loai cong viec da lam truoc do.
+  Buoc 5 - Sang ngay lam viec, Joly gui tin nhan nhac nho 1 tieng truoc gio bat dau.
+
+KPI do luong:
+  - Loai bo tinh trang quen lich hoac sai dia diem.
+  - Nhan su nhan duoc thong tin day du truoc ngay lam, giam thoi gian chuan bi.
+
+----------------------------------------------------------------------
+FLOW 3.2: BAO CAO NGHIEM THU TRUOC SAU (Before-After Inspection Report)
+----------------------------------------------------------------------
+Tinh huong: Sau moi lan ve sinh, can co anh chup truoc va sau de chung minh chat luong voi khach hang.
+
+Cach lam truyen thong:
+  Buoc 1 - Cong nhan chup anh truoc khi lam ve sinh.
+  Buoc 2 - Lam ve sinh xong, chup anh ket qua.
+  Buoc 3 - Gui tat ca anh vao group Zalo, lan lon voi cac tin nhan khac.
+  Buoc 4 - Cuoi thang, quan ly phai luc lai anh tu Zalo de lam bao cao. Thuong la khong tim thay hoac bi mat.
+  Buoc 5 - Khach hang phan nan khong co bang chung chat luong dich vu.
+
+Diem dau: Anh bi lan lon trong chat. Khong co dinh dang bao cao chuan. Mat thoi gian gom anh cuoi thang.
+
+Khi ap dung Joly AI:
+  Buoc 1 - Cong nhan mo Zalo Mini App hoac form cua Joly, chon Bao cao Nghiem thu.
+  Buoc 2 - Chup anh truoc khi lam (gui vao khung Truoc). Chup anh sau khi lam (gui vao khung Sau).
+  Buoc 3 - Joly tu dong ghep anh Truoc va Sau thanh 1 file PDF bao cao nghiem thu theo tieu chuan 5S, long logo cong ty, ghi ngay gio dia diem.
+  Buoc 4 - Joly phan loai bao cao theo muc tieu va luu tru tu dong vao folder dien tu theo thang.
+  Buoc 5 - Khi khach hang yeu cau xem bao cao, quan ly chi can hoi Joly: "Gui bao cao nghiem thu thang 3 cua toa nha A" va nhan duoc ngay.
+
+KPI do luong:
+  - 100 phan tram cong viec co anh chup minh chung duoc luu tru he thong.
+  - Thoi gian lam bao cao nghiem thu giam tu 2 ngay xuong con 0 (tu dong).
+  - Tang uy tin voi khach hang nho bao cao chuyen nghiep.
+
+----------------------------------------------------------------------
+FLOW 3.3: XIN CAP PHAT VA QUAN LY VAT TU HOA CHAT (Material Requisition)
+----------------------------------------------------------------------
+Tinh huong: Giam sat tai muc tieu A bao het hoa chat tay bon cau, can xin cap phat tu kho.
+
+Cach lam truyen thong:
+  Buoc 1 - Giam sat goi dien ve kho: "Cho xin 5 chai Vim".
+  Buoc 2 - Nhan vien kho ghi vao so xuat kho bang tay.
+  Buoc 3 - Giao hang cho giam sat.
+  Buoc 4 - Cuoi thang kiem ke kho, phat hien so lieu sai lech, khong biet hao hut o dau.
+
+Diem dau: Khong co phieu xuat kho dien tu. So lieu kho thuong sai. Khong co canh bao khi sap het hang.
+
+Khi ap dung Joly AI:
+  Buoc 1 - Giam sat gui lenh: "Joly, xuat 5 chai Vim cho toa nha A".
+  Buoc 2 - Joly kiem tra ton kho hien tai. Neu du, Joly tao phieu xuat tu dong va tru ton kho.
+  Buoc 3 - Neu so luong Vim trong kho giam xuong duoi nguong an toan (vi du con 10 chai), Joly tu dong tao don dat hang nha cung cap va gui cho quan ly duyet.
+  Buoc 4 - Moi phieu xuat kho deu co ghi nhan chinh xac: ai yeu cau, cho muc tieu nao, so luong bao nhieu, ngay gio nao.
+
+KPI do luong:
+  - Khong bao gio het hoa chat bat ngo vi co canh bao tu dong.
+  - Moi phieu xuat co vet, giam that thoat kho.
+  - Thoi gian xu ly yeu cau cap phat giam tu 30 phut (goi dien doi) xuong con 1 phut.
+
+----------------------------------------------------------------------
+FLOW 3.4: XU LY PHAT SINH KHAN CAP (Tran nuoc, Mua bao gay cay)
+----------------------------------------------------------------------
+Tinh huong: 2 gio sang, mua to gay cay te vao loi di toa nha, BQL goi dien yeu cau xu ly khan cap.
+
+Cach lam truyen thong:
+  Buoc 1 - BQL toa nha goi dien cho truong nhom ve sinh.
+  Buoc 2 - Truong nhom phai goi tung nhan vien de tim ai o gan nhat co the den.
+  Buoc 3 - Mat 30 phut den 1 tieng de tim duoc nguoi va dieu den hien truong.
+  Buoc 4 - Sau khi xu ly xong, khong co bao cao nao ghi lai.
+
+Diem dau: Phan ung cham vi phai goi tung nguoi. Khong biet ai o gan nhat. Khong co log su co.
+
+Khi ap dung Joly AI:
+  Buoc 1 - BQL gui tin nhan khan cap tren Zalo hoac goi dien. Joly nhan dien day la su co cap do khan cap.
+  Buoc 2 - Joly quet vi tri GPS cua toan bo nhan su dang trong ca truc tren ban do.
+  Buoc 3 - Joly phat hien nhan su X dang o toa nha ben canh, cach hien truong 500 met.
+  Buoc 4 - Joly gui task khan cap cho nhan su X kem dia chi cu the va chi duong Google Maps tu dong.
+  Buoc 5 - Nhan su X den hien truong trong vong 5 phut, xu ly su co, bao cao ket qua bang anh chup tren Joly.
+  Buoc 6 - Joly luu toan bo log su co: thoi gian bao, thoi gian den, thoi gian hoan thanh, anh minh chung.
+
+KPI do luong:
+  - Thoi gian phan ung giam tu 1 tieng xuong con 5 phut.
+  - 100 phan tram su co khan cap duoc luu vet day du.
+
+----------------------------------------------------------------------
+FLOW 3.5: TINH TOAN DINH MUC VA BAO GIA KHACH HANG MOI (Quotation)
+----------------------------------------------------------------------
+Tinh huong: Mot toa nha moi moi cong ty den khao sat de bao gia dich vu ve sinh va cham soc canh quan.
+
+Cach lam truyen thong:
+  Buoc 1 - Nhan vien kinh doanh den hien truong do dac dien tich, dem so tang, so phong ve sinh.
+  Buoc 2 - Quay ve van phong, mo file dinh muc cu ra tinh: bao nhieu cong nhan, bao nhieu gio, bao nhieu hoa chat.
+  Buoc 3 - Tinh chi phi nhan cong, chi phi vat tu, cong them loi nhuan de ra gia bao.
+  Buoc 4 - Lam bang bao gia tren Word hoac Excel, gui email khach hang.
+  Buoc 5 - Quy trinh nay mat 2 den 3 ngay.
+
+Diem dau: Cham, mat co hoi vi doi thu bao gia nhanh hon. Tinh sai dinh muc dan den lo von.
+
+Khi ap dung Joly AI:
+  Buoc 1 - Nhan vien kinh doanh do xong dien tich, nhap vao Joly: "Canh quan 500m2, nhieu cay cao. 3 tang van phong, moi tang 4 WC".
+  Buoc 2 - Joly khop du lieu dinh muc da cai dat san: 500m2 canh quan can 2 cong nhan x 4 tieng, thuoc chong sau X lit, may cat Y cai. 12 WC can 1 cong nhan x 2 tieng, hoa chat Z lit.
+  Buoc 3 - Joly tinh toan chi phi: nhan cong + vat tu + khau hao may + ty suat loi nhuan chuan cua cong ty.
+  Buoc 4 - Joly tu dong tao bang Bao Gia chuyen nghiep dang PDF voi logo cong ty, bang ke chi tiet, dieu khoan hop dong mau.
+  Buoc 5 - Joly gui email bao gia cho khach hang ngay tai cho, truoc khi nhan vien kinh doanh roi khoi hien truong.
+
+KPI do luong:
+  - Thoi gian bao gia giam tu 3 ngay xuong con 10 phut.
+  - Dung dinh muc chuan, khong lo vi tinh sai.
+  - An tuong khach hang vi toc do chuyen nghiep.
+
+
+======================================================================
+NGANH 4: XUONG GIA CONG SAN XUAT SAT (Nha anh Sa)
+======================================================================
+Dac thu nganh: San xuat theo don hang, vat lieu sat thep hao hut lon, can quan ly phoi va ban ve chat che. Chay theo tien do don hang.
+
+----------------------------------------------------------------------
+FLOW 4.1: BOC TACH KHOI LUONG VA LEN BAO GIA (Estimating)
+----------------------------------------------------------------------
+Tinh huong: Khach gui ban ve cong sat va yeu cau bao gia lam cong lua.
+
+Cach lam truyen thong:
+  Buoc 1 - Chu xuong nhan ban ve tu khach qua Zalo hoac email.
+  Buoc 2 - Do dac kich thuoc tung phan cua cong: khung chinh bao nhieu met sat hop 40x80, nan doc bao nhieu thanh sat 20x20.
+  Buoc 3 - Nhan so luong voi trong luong met dai cua tung loai sat de ra tong kg.
+  Buoc 4 - Tinh them que han, son, phu kien (banh xe, ray truot).
+  Buoc 5 - Nhan voi don gia sat hien tai (gia bien dong theo ngay).
+  Buoc 6 - Cong tien cong tho, chi phi van chuyen, loi nhuan.
+  Buoc 7 - Lam bang bao gia bang tay tren Excel, gui khach.
+
+Diem dau: Mat nua ngay den 1 ngay de tinh 1 ban bao gia. Tinh sai so met sat thi lo tien. Gia sat bien dong ma dung gia cu thi lo them.
+
+Khi ap dung Joly AI:
+  Buoc 1 - Chu xuong gui file thiet ke hoac nhap so do co ban: "Cong lua rong 4m, cao 2.2m, 2 canh, co ray truot".
+  Buoc 2 - Joly dua tren he thong dinh muc da cai dat: tu dong boc tach thanh phan vat tu. Vi du: Khung chinh 40x80: 24 met dai = 45.6 kg. Nan doc 20x20: 40 thanh x 1.1 met = 26.4 kg. Que han 3.2: 5 kg. Son chong ri: 2 lit. Banh xe ray truot: 1 bo.
+  Buoc 3 - Joly tu dong cap nhat don gia sat theo ngay (ket noi bang gia nha cung cap hoac nhap thu cong).
+  Buoc 4 - Joly tinh: Tien vat tu + Tien cong tho (theo dinh muc gio cong) + Khau hao may (may cat, may han) + Ty suat loi nhuan.
+  Buoc 5 - Joly xuat ban Bao Gia chuyen nghiep kem bang tien do thanh toan (dat coc 50 phan tram, thanh toan 50 phan tram khi giao) va gui Zalo cho khach ngay.
+
+KPI do luong:
+  - Thoi gian bao gia giam tu 1 ngay xuong con 15 phut.
+  - Do chinh xac boc tach tang vi dung dinh muc he thong, khong tinh bang tay.
+  - Cap nhat gia sat theo ngay, tranh lo vi dung gia cu.
+
+----------------------------------------------------------------------
+FLOW 4.2: QUAN LY HAO HUT VA NHAP XUAT KHO THEP (Material Tracking)
+----------------------------------------------------------------------
+Tinh huong: Xuong vua nhap 5 tan sat V tu nha cung cap. Can ghi nhan nhap kho va theo doi su dung cho tung don hang.
+
+Cach lam truyen thong:
+  Buoc 1 - Xe cho sat den, quan ly kho dem va can trong luong.
+  Buoc 2 - Ghi phieu nhap kho bang tay vao so.
+  Buoc 3 - Khi tho can sat lam don hang, tu cat tu lay, khong ghi chep.
+  Buoc 4 - Sat du cat xong vut xo goc xuong.
+  Buoc 5 - Cuoi thang kiem ke, so lieu ton kho luon sai lech so voi thuc te. Khong biet sat mat o dau.
+
+Diem dau: That thoat nguyen vat lieu nghiem trong. Khong biet ty le hao hut cua tung don hang. So lieu kho khong bao gio chinh xac.
+
+Khi ap dung Joly AI:
+  Buoc 1 - Quan ly kho dung smartphone chup anh phieu nhap hoac doc giong noi: "Vua nhap 5 tan sat V tu nha cung cap Hoa Phat".
+  Buoc 2 - Joly nghe, nhan dien thong tin va tu dong cap nhat kho: Sat V tang 5,000 kg. Nha cung cap Hoa Phat. Ngay nhap ngay hom nay.
+  Buoc 3 - Khi tho cat sat cho don hang, quan ly ghi nhan: "Xuat 100 kg sat V cho don hang Cong sat anh Tuan".
+  Buoc 4 - Joly tu dong tru kho va gan chi phi vat tu vao don hang tuong ung.
+  Buoc 5 - Khi don hang hoan thanh, Joly tinh: Xuat 100 kg, thanh pham dung duoc 90 kg, hao hut 10 kg (10 phan tram). So sanh voi dinh muc hao hut cho phep (vi du 8 phan tram). Neu vuot dinh muc, Joly canh bao: "Don hang Cong sat anh Tuan hao hut 10 phan tram, vuot dinh muc 2 phan tram. Kiem tra lai".
+
+KPI do luong:
+  - Ton kho chinh xac theo thoi gian thuc.
+  - Phat hien that thoat ngay khi xay ra, khong doi cuoi thang.
+  - Biet duoc ty le hao hut chinh xac cua tung don hang va tung tho.
+
+----------------------------------------------------------------------
+FLOW 4.3: THEO DOI TIEN DO TUNG CONG DOAN TAI XUONG (Production Routing)
+----------------------------------------------------------------------
+Tinh huong: Don hang lan can cho khach dang o buoc nao trong quy trinh san xuat. Chu xuong muon biet ma khong can chay xuong xuong hoi.
+
+Cach lam truyen thong:
+  Buoc 1 - Chu xuong phai di xuong tan xuong hoi tung tho: "Cai lan can bao gio xong?".
+  Buoc 2 - Tho tra loi uoc luong, thuong khong chinh xac.
+  Buoc 3 - Khong co cong cu nao ghi nhan don hang dang o khau nao.
+  Buoc 4 - Khach hang goi hoi tien do, chu xuong khong tra loi duoc chinh xac.
+
+Diem dau: Khong nhin thay tien do. Khach hang mat niem tin vi khong biet bao gio nhan hang. Nut that co chai khong duoc phat hien som.
+
+Khi ap dung Joly AI:
+  Buoc 1 - Tai moi khu vuc trong xuong (Cat, Han, Son/Say), dan 1 ma QR Code.
+  Buoc 2 - Khi sat duoc cat xong cho don hang X, tho dung dien thoai quet QR khu vuc Cat va chon don hang X. Joly ghi nhan: Don X hoan thanh khau Cat.
+  Buoc 3 - He thong tu dong cap nhat thanh tien do: Don X dang o buoc 1/3 (33 phan tram). Hien thi tren dashboard cua chu xuong.
+  Buoc 4 - Khi tho han xong, quet QR khu vuc Han. Tien do cap nhat len 2/3 (66 phan tram).
+  Buoc 5 - Khi son xong va say kho, quet QR khau cuoi. Tien do len 3/3 (100 phan tram). Joly tu dong bao: "Don hang Lan can cho khach A da hoan thanh. San sang giao hang".
+  Buoc 6 - Chu xuong ngoi o nha cung nhin thay tren dien thoai don hang nao dang ket o khau nao.
+
+KPI do luong:
+  - Theo doi tien do thoi gian thuc tren dien thoai.
+  - Phat hien nut that co chai som (vi du khau Son dang ton dong 5 don).
+  - Tra loi khach hang chinh xac ve ngay giao hang.
+
+----------------------------------------------------------------------
+FLOW 4.4: DIEU PHOI XE GIAO HANG VA LAP DAT CONG TRINH (Delivery Dispatch)
+----------------------------------------------------------------------
+Tinh huong: Don hang cong sat da hoan thanh, can book xe tai va doi tho lap dat den cong trinh.
+
+Cach lam truyen thong:
+  Buoc 1 - Chu xuong goi tai xe quen hoac book xe Lalamove.
+  Buoc 2 - Goi doi tho lap dat bao ngay gio va dia chi cong trinh.
+  Buoc 3 - Thuong bi le set gio vi tai xe den ma tho chua san sang, hoac nguoc lai.
+  Buoc 4 - Giao hang xong, khong co bien ban ban giao cu the.
+
+Diem dau: Phoi hop le set. Khong co chung tu ban giao. Khach hang phan nan giao tre.
+
+Khi ap dung Joly AI:
+  Buoc 1 - Khi tien do khau cuoi (Son/Say) bao xong 80 phan tram, Joly tu dong gui canh bao: "Don hang X sap hoan thanh. Can chuan bi giao hang".
+  Buoc 2 - Joly tu dong gui tin nhan cho doi xe (hoac book Lalamove qua API) va doi tho lap dat: "Sang mai 8h giao hang don X den dia chi quan 2. Tai xe anh A, tho lap dat anh B va anh C".
+  Buoc 3 - Joly tu dong tao Bien ban ban giao dien tu gom: Ten don hang, so luong mon hang, tinh trang (co anh chup), chu ky dien tu cua khach hang va doi giao.
+  Buoc 4 - Sau khi khach hang ky xac nhan, Joly tu dong cap nhat trang thai don hang thanh Da giao thanh cong va ghim vao so cong no.
+
+KPI do luong:
+  - Giao hang dung hen vi duoc len lich tu dong.
+  - Co bien ban ban giao dien tu lam chung cu phap ly.
+  - Dong bo tu dong voi so cong no, khong mat thong tin.
+
+----------------------------------------------------------------------
+FLOW 4.5: THEO DOI CONG NO KHACH HANG B2B VA QUYET TOAN (Receivables Management)
+----------------------------------------------------------------------
+Tinh huong: Chu thau A da nhan cong sat tu 2 thang truoc nhung chua thanh toan dot 2. Can nhac no va doi soat.
+
+Cach lam truyen thong:
+  Buoc 1 - Cuoi nam chu xuong mo so ghi no ra doi soat, xem ai con no bao nhieu.
+  Buoc 2 - Goi dien hoac nhan tin nhac no tung khach mot.
+  Buoc 3 - Mot so khach tra mot phan, chu xuong khong ghi nhan kip thoi.
+  Buoc 4 - Lam tiep don moi cho khach dang no cu vi so mat moi quan he.
+
+Diem dau: Khong biet tong no o dau. Quen nhac no. Tiep tuc lam cho khach no cu, rui ro them.
+
+Khi ap dung Joly AI:
+  Buoc 1 - Khi moi don hang hoan thanh va ban giao, Joly tu dong ghim cong no vao ho so khach hang: Khach A no 50 trieu, han thanh toan ngay X.
+  Buoc 2 - Den han thanh toan, Joly tu dong soan email va tin nhan Zalo gui ke toan ben nha thau voi noi dung lich su: "Kinh gui anh chi, don hang Cong sat da ban giao ngay XY. So tien con lai 50 trieu, xin vui long thanh toan truoc ngay Z. Tran trong!".
+  Buoc 3 - Khach thanh toan mot phan (vi du 30 trieu), Joly tu dong cap nhat so no con lai 20 trieu.
+  Buoc 4 - Neu khach no qua han 30 ngay, Joly canh bao chu xuong: "Khach A dang no qua han 50 trieu. De xuat tam ngung san xuat don moi cho khach nay".
+  Buoc 5 - Chu xuong co the hoi Joly bat ky luc nao: "Tong no cua tat ca khach hang hien tai la bao nhieu?" va nhan duoc cau tra loi chinh xac trong 3 giay.
+
+KPI do luong:
+  - Khong bao gio quen nhac no.
+  - Cong no duoc theo doi thoi gian thuc, chinh xac den tung dong.
+  - Canh bao tu dong khi khach no qua han, giam rui ro.
+
+
+======================================================================
+NGANH 5: PHAN PHOI LINH PHU KIEN DIEN THOAI (Nha Sep Minh)
+======================================================================
+Dac thu nganh: So luong ma hang (SKU) khong lo, gia bien dong theo ngay, mang luoi phan phoi dai ly si le chang chit.
+
+----------------------------------------------------------------------
+FLOW 5.1: NHAP HANG TU NHA SAN XUAT (Procurement)
+----------------------------------------------------------------------
+Tinh huong: Ton kho op lung iPhone 16 Pro Max dang giap het, can dat hang tu doi tac Trung Quoc.
+
+Cach lam truyen thong:
+  Buoc 1 - Nhan vien kho dem ton kho va bao khi gan het.
+  Buoc 2 - Sep Minh lam bang Excel dat hang voi so luong uoc luong.
+  Buoc 3 - Gui don dat hang (PO) qua WeChat hoac email cho doi tac TQ.
+  Buoc 4 - Doi tac xac nhan gia va thoi gian giao. Sep Minh chuyen tien coc.
+  Buoc 5 - Hang ve, kiem dem thu cong va nhap kho.
+
+Diem dau: Dat hang theo cam tinh, khong dua tren du lieu ban hang thuc te. Thuong dat thua hoac dat thieu. Khong co canh bao tu dong khi sap het hang.
+
+Khi ap dung Joly AI:
+  Buoc 1 - Joly lien tuc phan tich lich su ban hang va ton kho theo thoi gian thuc.
+  Buoc 2 - Joly phat hien: "Op lung iPhone 16 Pro Max chi con 45 cai, du ban 5 ngay nua. Toc do ban trung binh 9 cai moi ngay".
+  Buoc 3 - Joly tu dong de xuat PO (don dat hang) voi so luong toi uu dua tren xu huong ban: "De xuat nhap 500 cai, du ban 55 ngay. Gia nhap tham khao 25,000 VND moi cai tu doi tac Hoa Thanh".
+  Buoc 4 - Sep Minh xem xet, chinh sua neu can va bam Duyet.
+  Buoc 5 - Joly tu dong gui PO cho doi tac qua email hoac WeChat voi noi dung chuyen nghiep.
+
+KPI do luong:
+  - Khong bao gio het hang bat ngo vi co canh bao tu dong.
+  - Dat hang dua tren du lieu thuc te, giam tinh trang om hang ton.
+  - Thoi gian lam PO giam tu 2 tieng xuong con 5 phut.
+
+----------------------------------------------------------------------
+FLOW 5.2: XU LY DON HANG BAN SI TU DAI LY (Wholesale Order Processing)
+----------------------------------------------------------------------
+Tinh huong: Dai ly anh Nghia Q5 gui tin nhan dat hang: "Lay a 50 op ip14 promax, 20 cuc sac 20W, 10 cap type C nha em".
+
+Cach lam truyen thong:
+  Buoc 1 - Nhan vien sale doc tin nhan dai ly tren Facebook hoac Zalo.
+  Buoc 2 - Dich ten san pham tu ngon ngu hang ngay sang ma san pham: "op ip14 promax" la ma SP-OP-IP14PM.
+  Buoc 3 - Kiem tra ton kho tung ma hang.
+  Buoc 4 - Nhap don hang vao phan mem KiotViet hoac Haravan.
+  Buoc 5 - Tinh tien, ap chiet khau cho dai ly, gui lai bill xac nhan.
+  Buoc 6 - Dong goi va book van chuyen.
+
+Diem dau: Mat thoi gian parsing tin nhan dai ly (ho viet tat, viet sai chinh ta). Nhap sai ma hang. Quen ap chiet khau dung tier.
+
+Khi ap dung Joly AI:
+  Buoc 1 - Dai ly gui tin nhan tren Zalo: "Lay a 50 op ip14 promax, 20 cuc sac 20W nha em".
+  Buoc 2 - Joly tu dong parsing tin nhan, nhan dien: "op ip14 promax" = Ma SP-OP-IP14PM (Op lung iPhone 14 Pro Max), so luong 50. "cuc sac 20W" = Ma SP-SAC-20W (Cu sac nhanh 20W), so luong 20.
+  Buoc 3 - Joly kiem tra ton kho tu dong. Neu du hang, Joly tao don hang nhap tren he thong.
+  Buoc 4 - Joly nhan dien dai ly anh Nghia Q5 thuoc tier VIP, tu dong ap chiet khau 30 phan tram.
+  Buoc 5 - Joly gui lai tin nhan xac nhan: "Da len don cho anh Nghia: 50 op IP14PM + 20 sac 20W = 3.5 trieu (da tru CK 30 phan tram). Em book ship GHTK nhe anh?".
+  Buoc 6 - Dai ly xac nhan, Joly tu dong book van chuyen va in nhan giao hang.
+
+KPI do luong:
+  - Thoi gian xu ly don giam tu 15 phut xuong con 1 phut.
+  - Loai bo sai sot dich ma san pham.
+  - Tu dong ap dung chiet khau dung tier, khong sai gia.
+
+----------------------------------------------------------------------
+FLOW 5.3: QUAN LY CHINH SACH CHIET KHAU VA CONG NO DAI LY (Dealer Policy)
+----------------------------------------------------------------------
+Tinh huong: Dai ly anh Nghia Q5 la khach VIP nhung dang no 50 trieu qua han. Can quyet dinh co chot don moi cho anh ay khong.
+
+Cach lam truyen thong:
+  Buoc 1 - Ke toan kiem tra so cong no: phat hien anh Nghia no 50 trieu qua han.
+  Buoc 2 - Bao Sep Minh. Sep Minh phai can nhac giua viec giu moi quan he va rui ro tai chinh.
+  Buoc 3 - Thuong thi an nhu va tiep tuc cho no vi so mat khach.
+
+Diem dau: Khong co policy tu dong. Quyet dinh theo cam tinh. Cong no ngay cang phinh to.
+
+Khi ap dung Joly AI:
+  Buoc 1 - Khi Joly nhan dien dai ly anh Nghia Q5 dat don moi, Joly tu dong check cong no.
+  Buoc 2 - Joly phat hien: "Anh Nghia dang no 50 trieu qua han 15 ngay".
+  Buoc 3 - Theo policy da cai dat (vi du: no qua han tren 30 ngay thi tam hold don moi), Joly canh bao: "Sep Minh oi, anh Nghia dang no 50 trieu qua han 15 ngay. Anh co muon tam hold don moi nay khong?".
+  Buoc 4 - Sep Minh quyet dinh: Duyet don (Joly ghi nhan ngoai le) hoac Hold don (Joly bao dai ly thu xep no cu truoc).
+
+KPI do luong:
+  - 100 phan tram don hang deu duoc check cong no truoc khi chot.
+  - Giam rui ro tai chinh vi co canh bao tu dong.
+  - Sep Minh van lam chu quyet dinh, Joly chi canh bao va de xuat.
+
+----------------------------------------------------------------------
+FLOW 5.4: QUY TRINH NHAN TRA BAO HANH LOI (RMA - Return Merchandise Authorization)
+----------------------------------------------------------------------
+Tinh huong: Dai ly bao co 20 cai cap sac bi loi, muon tra bao hanh.
+
+Cach lam truyen thong:
+  Buoc 1 - Dai ly mang hang loi ra cua hang hoac gui buu dien.
+  Buoc 2 - Nhan vien kiem tra tung cai xem co phai hang cong ty phan phoi khong.
+  Buoc 3 - Ghi so tay: 20 cai cap sac loi, dai ly X, ngay Y.
+  Buoc 4 - Gui hang loi ve nha cung cap. Doi nha cung cap xac nhan va den bu.
+  Buoc 5 - Lam phieu ghi no hoac tru vao cong no dai ly thang sau.
+
+Diem dau: Khong co he thong tracking hang loi. Khong biet hang nay co phai cua minh khong (hang nhai tran lan). Mat thoi gian doi soat.
+
+Khi ap dung Joly AI:
+  Buoc 1 - Dai ly bao hang loi qua Zalo. Joly gui link form bao hanh.
+  Buoc 2 - Dai ly quet ma vach hoac nhap ma san pham. Joly tu dong xac minh: ma nay co trong he thong, thuoc lo hang nhap ngay X, con trong thoi han bao hanh.
+  Buoc 3 - Joly tao phieu bao hanh dien tu, ghi nhan: Dai ly nao, ma san pham nao, so luong loi bao nhieu, ngay bao.
+  Buoc 4 - Joly tu dong tao phieu gui hang loi ve nha cung cap va theo doi trang thai.
+  Buoc 5 - Khi nha cung cap xac nhan den bu, Joly tu dong can tru vao cong no dai ly thang sau: "Da tru 500,000 VND tien bao hanh vao cong no thang 4 cua dai ly X".
+
+KPI do luong:
+  - Loai bo hang gia/hang nhai len bao hanh vi co kiem tra ma tren he thong.
+  - Quy trinh bao hanh ro rang, minh bach cho ca 2 ben.
+  - Tu dong can tru cong no, khong can ke toan lam thu cong.
+
+----------------------------------------------------------------------
+FLOW 5.5: BAO CAO XU HUONG HANG TON (Trend Report and Dead Stock Alert)
+----------------------------------------------------------------------
+Tinh huong: Cuoi quy, Sep Minh muon biet ma hang nao ban chay, ma hang nao dang om von.
+
+Cach lam truyen thong:
+  Buoc 1 - Ke toan xuat du lieu ban hang tu KiotViet.
+  Buoc 2 - Lam pivot table tren Excel de phan loai hang ban chay va hang ban cham.
+  Buoc 3 - Bao cao thuong bi tre 1 tuan va kho doc.
+
+Diem dau: Bao cao cham. Kho doc. Khong co goi y hanh dong cu the.
+
+Khi ap dung Joly AI:
+  Buoc 1 - Moi tuan, Joly tu dong phan tich du lieu ban hang va ton kho.
+  Buoc 2 - Joly gui bao cao truc quan: "Top 5 ma ban chay nhat tuan nay: Op iPhone 16 PM (ban 320 cai, tang 15 phan tram so voi tuan truoc)". "Top 5 ma ban cham nhat, dang om von: Cuong luc iPhone 13 (ton 2,000 cai, 90 ngay khong ban duoc cai nao, giam von 40 trieu)".
+  Buoc 3 - Joly de xuat hanh dong cu the: "Goi y mo chuong trinh xa kho Cuong luc IP13: Sale 50 phan tram va ban kem san pham hot".
+  Buoc 4 - Joly du bao xu huong: "iPhone 16 dang la model hot. Nen tang ton kho op lung va phu kien dong nay len 150 phan tram so voi hien tai".
+
+KPI do luong:
+  - Bao cao tu dong moi tuan, khong can ke toan lam.
+  - Phat hien hang ton som, giam von chet.
+  - Co goi y hanh dong cu the de toi uu kinh doanh.
+
+
+======================================================================
+NGANH 6: GIA CONG KINH NHOM, CUA KINH (LuxSlim)
+======================================================================
+Dac thu nganh: San pham mang tinh Custom (ca nhan hoa, may do theo kich thuoc nha tung khach), yeu cau do chinh xac 100 phan tram khi san xuat.
+
+----------------------------------------------------------------------
+FLOW 6.1: KHAO SAT HIEN TRUONG VA SO HOA DU LIEU (Field Survey Digitization)
+----------------------------------------------------------------------
+Tinh huong: Ky thuat vien di do kich thuoc cua nhom cho nha khach hang moi.
+
+Cach lam truyen thong:
+  Buoc 1 - Ky thuat vien xuong nha khach, dung thuoc do lan luot tung vi tri cua.
+  Buoc 2 - Ghi so do vao quyen so tay: "Cua phong khach Rong 1.2m Cao 2.1m he nhom Xingfa".
+  Buoc 3 - Quay ve van phong nen quyen so cho bo phan thiet ke.
+  Buoc 4 - Bo phan thiet ke doc so tay (thuong kho doc chu viet tay) va ve lai tren may tinh.
+  Buoc 5 - Neu doc sai kich thuoc (vi du 1.2m thanh 1.3m), cat nhom sai, lo ca manh kinh tien trieu.
+
+Diem dau: Thong tin truyen tu so tay sang may tinh de sai sot. Chu viet tay kho doc. Mot sai sot nho dan den lo tien.
+
+Khi ap dung Joly AI:
+  Buoc 1 - Ky thuat vien xuong hien truong, mo form dien tu tren dien thoai do Joly cung cap.
+  Buoc 2 - Nhap truc tiep: Vi tri (Phong khach), Chieu rong 1.2m, Chieu cao 2.1m, He nhom Xingfa, Loai kinh cuong luc 10mm.
+  Buoc 3 - Joly tu dong validate (kiem tra logic): Neu Rong 1.2m va Cao 2.1m, kinh cuong luc phai dung ngam tro luc. Joly hoi: "Co ap dung ngam tro luc khong?". Tranh sai sot ky thuat.
+  Buoc 4 - Du lieu tu form dien thoai duoc day thang ve server xuong thiet ke. Khong can quyen so tay.
+  Buoc 5 - Bo phan thiet ke nhan du lieu chinh xac, bat dau ve ngay khong can doi ky thuat vien quay ve.
+
+KPI do luong:
+  - Loai bo 100 phan tram sai sot do doc chu viet tay.
+  - Thoi gian chuyen du lieu giam tu nua ngay (doi nguoi ve) xuong con 0 (realtime).
+  - Joly validate giup phat hien sai sot ky thuat ngay tai hien truong.
+
+----------------------------------------------------------------------
+FLOW 6.2: TOI UU HOA DUONG CAT NHOM TU DONG (Optimize Nesting / Cutting)
+----------------------------------------------------------------------
+Tinh huong: Co 10 don hang can cat nhom tu 1 lo nhom thanh dai 6 met. Can sap xep cach cat de it phoi nhom nhat.
+
+Cach lam truyen thong:
+  Buoc 1 - Tho cat nhin ban ve tung don va cat lan luot.
+  Buoc 2 - Cat xong don A con du 0.8m nhom, vut di. Cat don B lai can doan 0.7m nhung da vut mat doan thua cua don A.
+  Buoc 3 - Ty le phoi nhom len toi 15 den 20 phan tram, lang phi tien trieu moi thang.
+
+Diem dau: Cat thu cong khong toi uu. Lang phi nguyen vat lieu lon.
+
+Khi ap dung Joly AI:
+  Buoc 1 - Joly nhan tat ca so do tu 10 don hang.
+  Buoc 2 - Joly tinh toan toi uu hoa duong cat (Nesting Algorithm): Sap xep cac doan cat cua nhieu don hang len cung 1 thanh nhom 6m sao cho phan du la it nhat.
+  Buoc 3 - Vi du: Thanh 1 cat cho don A (1.2m) + don B (0.7m) + don C (2.0m) + don D (1.8m) = 5.7m, chi du 0.3m (5 phan tram phoi). Thay vi cat rieng le thi du 15 phan tram phoi.
+  Buoc 4 - Joly xuat ban huong dan cat chi tiet cho tho: Thanh 1 cat vi tri nao, cho don hang nao.
+
+KPI do luong:
+  - Giam ty le phoi nhom tu 15 den 20 phan tram xuong con 3 den 5 phan tram.
+  - Tiet kiem hang chuc trieu dong tien nguyen lieu moi thang.
+
+----------------------------------------------------------------------
+FLOW 6.3: UPDATE BAO CAO TIEN DO TOI KHACH HANG (Customer Progress Tracking)
+----------------------------------------------------------------------
+Tinh huong: Chu nha giuc lien tuc: "Bao gio thi mang cua nhom sang em oi, nha lanh qua!".
+
+Cach lam truyen thong:
+  Buoc 1 - Chu nha goi dien hoi. Nhan vien sale phai goi lai xuong hoi.
+  Buoc 2 - Xuong tra loi chung chung: "Dang lam, vai ngay nua".
+  Buoc 3 - Khach hang khong hai long vi khong biet cu the.
+
+Diem dau: Khach hang mat niem tin. Nhan vien sale mat thoi gian lam cau noi.
+
+Khi ap dung Joly AI:
+  Buoc 1 - Moi khi xuong hoan thanh xong mot cong doan (cat nhom, lap rap, dan kinh, say keo), Joly tu dong cap nhat tien do.
+  Buoc 2 - Joly tu dong gui tin nhan Zalo ZNS cho chu nha: "Kinh phong tam khu Master cua anh chi da gia cong xong, hien dang cho rao keo. Du kien ngay mot 8h sang doi tho se lap dat".
+  Buoc 3 - Khach hang nhan duoc cap nhat giong nhu theo doi don hang Shopee, cam thay yen tam va chuyen nghiep.
+
+KPI do luong:
+  - Giam 90 phan tram cuoc goi hoi tien do tu khach hang.
+  - Tang trai nghiem khach hang, tang ty le gioi thieu khach moi.
+
+----------------------------------------------------------------------
+FLOW 6.4: DIEU PHOI THI CONG LAP DAT (Installation Dispatch)
+----------------------------------------------------------------------
+Tinh huong: Cua kinh da san xuat xong, can dieu doi tho va xe tai den nha khach lap dat.
+
+Cach lam truyen thong:
+  Buoc 1 - Quan ly goi tho lap dat bao ngay gio va dia chi.
+  Buoc 2 - Tho di lam, phat hien thieu oc vit hoac gioang cao su. Chay ve kho lay, mat nua ngay.
+  Buoc 3 - Giao xong khong co bien ban ban giao chinh thuc.
+
+Diem dau: Thieu phu kien khi di lap. Mat thoi gian chay di chay lai. Khong co bien ban ban giao.
+
+Khi ap dung Joly AI:
+  Buoc 1 - Khi lenh xuat xuong duoc tao, Joly tu dong dinh kem 1 Check-list phu kien dua tren loai cua (vi du: Cua truot 2 canh can Ban le thuy luc 2 cai, Ke goc 4 cai, Gioang cao su 5 met, Oc vit M8 20 con).
+  Buoc 2 - Tho dung dien thoai kiem tra tung mon trong check-list truoc khi boc hang len xe. Khop du moi cho xuat phat.
+  Buoc 3 - Joly gui vi tri cong trinh va so dien thoai thau chinh cho tho qua Zalo.
+  Buoc 4 - Lap dat xong, tho chup anh va khach hang ky xac nhan tren form dien tu. Joly luu bien ban ban giao dien tu.
+
+KPI do luong:
+  - Loai bo tinh trang thieu phu kien khi di lap dat.
+  - Co bien ban ban giao dien tu day du, co anh minh chung.
+
+----------------------------------------------------------------------
+FLOW 6.5: KICH HOAT BAO HANH DIEN TU VA CROSS-SELL (Digital Warranty)
+----------------------------------------------------------------------
+Tinh huong: Thi cong xong, khach hang can duoc bao hanh 5 nam. Sau 6 thang, can bao tri gioang cao su.
+
+Cach lam truyen thong:
+  Buoc 1 - Viet giay bao hanh bang tay, khach hang cat giu.
+  Buoc 2 - 6 thang sau khach mat giay, khong biet co con bao hanh khong.
+  Buoc 3 - Cong ty khong co cach nao lien he lai khach hang de bao tri hoac ban them san pham moi.
+
+Diem dau: Mat giay bao hanh. Khong co kenh cham soc sau ban hang. Mat co hoi upsell.
+
+Khi ap dung Joly AI:
+  Buoc 1 - Thi cong xong nghiem thu, tho dan 1 tem QR Code sieu nho o goc cua kinh.
+  Buoc 2 - Chu nha quet QR bang dien thoai, Joly phan hoi: "Chuc mung nha moi! Bo cua LuxSlim duoc kich hoat bao hanh 5 nam tai day. Ma bao hanh LX-2026-0413".
+  Buoc 3 - Moi khi can bao hanh, khach chi can quet QR va mo ta van de. Joly tu dong tao phieu bao hanh va hen lich ky thuat vien den kiem tra.
+  Buoc 4 - 6 thang sau, Joly tu dong gui tin nhan cham soc: "Anh chi oi, da 6 thang tu khi lap cua kinh. Nen bao tri gioang cao su de dam bao do kin. Anh chi co muon hen lich bao tri mien phi khong?".
+  Buoc 5 - Trong tin nhan cham soc, Joly kheo leo gioi thieu san pham moi: "Nhan dip nay, LuxSlim vua ra mat tu guong Lavabo nhom xuoc sieu dep. Anh chi xem thu nhe!".
+
+KPI do luong:
+  - Bao hanh dien tu, khong bao gio mat.
+  - Tu dong cham soc khach hang sau ban hang, tang ty le quay lai.
+  - Co hoi upsell san pham moi den khach hang cu.
+
+
+======================================================================
+NGANH 7: CONG TY SAN XUAT GIA CONG QUAN AO THE THAO (SiV)
+======================================================================
+Dac thu nganh: Chay theo mua va trend. Chuoi cung ung soi vai, det, in, may rap, dong goi rat roi ram. San pham mang tinh ca nhan hoa cao (logo doi bong, ten cau thu).
+
+----------------------------------------------------------------------
+FLOW 7.1: THIET KE RAP VA LEN MAU (Sampling and BOM)
+----------------------------------------------------------------------
+Tinh huong: Doi bong da FC Alpha gui hinh mau ao dau muon dat may 50 cai theo y tuong rieng.
+
+Cach lam truyen thong:
+  Buoc 1 - Khach gui hinh anh tham khao qua Zalo (thuong la anh chup tu mang, chat luong thap).
+  Buoc 2 - Designer xem anh, ve lai mau thiet ke moi tren Corel hoac Illustrator. Mat nua ngay.
+  Buoc 3 - Designer tinh tay: Can bao nhieu met vai, loai vai gi, chi bao nhieu, in gi (decal hay theu).
+  Buoc 4 - Lam bang bao gia gui khach. Thuong mat 1 den 2 ngay moi xong.
+
+Diem dau: Cham bao gia mat khach. Tinh sai BOM (Bill of Material) dan den lo von.
+
+Khi ap dung Joly AI:
+  Buoc 1 - Khach gui hinh anh mau ao va mo ta: "Ao da bong co tron, in decal, vai thun lanh, mau xanh dam".
+  Buoc 2 - Joly phan tich hinh anh va mo ta, tu dong phan loai tag: Loai vai (thun lanh), Kieu co (co tron), Ky thuat in (decal), Mau sac (xanh dam).
+  Buoc 3 - Joly dua tren he thong dinh muc da cai dat, tu dong lap BOM nhap: 50 ao size M can khoang 75 met vai thun lanh. Chi may 2 cuon. Giay in decal A3: 50 to. Gia thang: nhan cong, khau hao may.
+  Buoc 4 - Joly xuat bang Bao Gia Mau so bo gui khach trong vong 10 phut.
+
+KPI do luong:
+  - Thoi gian bao gia mau giam tu 2 ngay xuong con 10 phut.
+  - Tinh dung BOM giup tranh lo von.
+
+----------------------------------------------------------------------
+FLOW 7.2: DU BAO VA GOM DON SOI VAI (Material Sourcing Aggregation)
+----------------------------------------------------------------------
+Tinh huong: Tuan nay co 15 doi bong khac nhau dat may ao chat Me Nhuyen mau Xanh Den. Thay vi mua vai le cho tung don, can gom lai de mua si gia re hon.
+
+Cach lam truyen thong:
+  Buoc 1 - Ke toan xem tung don hang de tinh tong so vai can.
+  Buoc 2 - Cong lai bang tay: Don 1 can 50m, don 2 can 30m, cong 15 don.
+  Buoc 3 - Lien he xuong det hoi gia si cho tong so kg vai.
+  Buoc 4 - Thuong gom khong du vi co don den muon hon.
+
+Diem dau: Gom thieu vi khong co he thong tong hop tu dong. Mua le gia dat hon si.
+
+Khi ap dung Joly AI:
+  Buoc 1 - Joly tu dong tong hop tren he thong: Tuan nay co 15 don hang deu can vai Me Nhuyen mau Xanh Den. Tong cong can 500 kg.
+  Buoc 2 - Joly gom 15 don le te nay thanh 1 Lenh Dat Vai duy nhat 500 kg gui thang xuong det/nhuom.
+  Buoc 3 - Mua si 500 kg gia re hon 15 den 20 phan tram so voi mua le tung don.
+  Buoc 4 - Khi vai ve, Joly tu dong chia vai ve tung don hang theo so luong da tinh.
+
+KPI do luong:
+  - Tiet kiem 15 den 20 phan tram chi phi nguyen lieu nho mua si.
+  - Dong mau vai giua cac don hang (cung lo nhuom).
+  - Tu dong hoa quy trinh gom don, khong can ke toan lam tay.
+
+----------------------------------------------------------------------
+FLOW 7.3: THEO DOI CHUYEN MAY (Production Line Tracking)
+----------------------------------------------------------------------
+Tinh huong: Quan ly muon biet chuyen may nao dang qua tai, chuyen nao dang ranh de dieu phoi.
+
+Cach lam truyen thong:
+  Buoc 1 - Quan ly di tung chuyen may hoi: "Chuyen 1 dang lam gi? Con bao nhieu?".
+  Buoc 2 - Tho truong chuyen tra loi uoc luong.
+  Buoc 3 - Quan ly ghi nhan va phan phoi lai cong viec bang mieng.
+  Buoc 4 - Khau kiem tra chat luong (KCS) phat hien loi, bao cao bang mieng hoac giay.
+
+Diem dau: Khong co data thoi gian thuc. Nut that co chai bi phat hien tre. Loi chat luong khong duoc ghi nhan he thong.
+
+Khi ap dung Joly AI:
+  Buoc 1 - Tai moi chuyen may (Cat, May 1 kim, Vat so, In pet, Dong goi), dan ma QR hoac dung RFID.
+  Buoc 2 - Khi bo vai chuyen tu khau Cat sang khau May, cong nhan quet QR. Joly ghi nhan: Don X da qua khau Cat, dang o khau May.
+  Buoc 3 - Joly hien tren Dashboard thoi gian thuc: "Chuyen May 1 Kim dang qua tai 150 phan tram (15 don dang cho). Chuyen In Pet dang ranh 30 phan tram". 
+  Buoc 4 - Joly de xuat: "Chuyen 3 don tu Chuyen May 1 Kim sang Chuyen May 2 de can bang tai".
+  Buoc 5 - Khi KCS kiem tra phat hien ao bi loi (lech duong chi, sai mau), bao cao tren Joly. Joly tu dong giam so luong Pass QC va bao lai doi Kinh doanh: "Don X con 48 ao dat chuan thay vi 50 ao. Can may bu 2 ao".
+
+KPI do luong:
+  - Nhin thay trang thai tung chuyen may theo thoi gian thuc.
+  - Can bang tai giua cac chuyen, giam thoi gian cho.
+  - Loi chat luong duoc ghi nhan ngay, phan hoi nhanh cho doi kinh doanh.
+
+----------------------------------------------------------------------
+FLOW 7.4: CHIA SIZE VA DONG GOI PHAN LUONG (Packaging and Fulfillment)
+----------------------------------------------------------------------
+Tinh huong: 50 ao da may xong, can phan theo size (3M, 5L, 1XL cho tung doi) va dong goi dung don hang.
+
+Cach lam truyen thong:
+  Buoc 1 - Nhan vien dong goi nhin danh sach don hang (giay hoac Excel) de biet don nay can bao nhieu ao size gi.
+  Buoc 2 - Nhat tay tung ao, xem nhan size, xep vao tui.
+  Buoc 3 - De nham size: Gui M cho nguoi dat XL. Khach phan nan va tra hang.
+  Buoc 4 - In nhan van chuyen bang tay tren GHTK hoac GHN.
+
+Diem dau: Nham size pho bien. Mat thoi gian nhat tay. In nhan van chuyen thu cong.
+
+Khi ap dung Joly AI:
+  Buoc 1 - Ao may xong chay qua may quet barcode (hoac nhan vien quet bang tay).
+  Buoc 2 - Joly tu dong doi chieu: Ao nay la size M, thuoc don hang cua doi FC Alpha (can 3 ao M, 5 ao L, 1 ao XL).
+  Buoc 3 - Joly phat lenh in nhan Shipping Label tu dong va dan len tui nylon.
+  Buoc 4 - He thong dong goi bao loi ngay neu du hoac thieu 1 san pham so voi don hang: "Don FC Alpha con thieu 1 ao size XL. Chua du dieu kien xuat".
+  Buoc 5 - Khi don du, Joly tu dong ket noi chanh xe va day ma van don GHTK hoac GHN.
+
+KPI do luong:
+  - Loai bo nham size nho quet barcode doi chieu.
+  - Tu dong in nhan va ket noi van chuyen.
+  - Canh bao thieu du san pham truoc khi xuat hang.
+
+----------------------------------------------------------------------
+FLOW 7.5: LUU RAP DIEN TU VA CHAM SOC RE-ORDER TU DONG (Digital Pattern Storage and Retention)
+----------------------------------------------------------------------
+Tinh huong: 1 nam sau, doi bong FC Alpha quay lai muon dat them 30 ao mau moi nhung giu nguyen form cu.
+
+Cach lam truyen thong:
+  Buoc 1 - Doi bong lien he lai. Nhan vien sale tim file thiet ke cu.
+  Buoc 2 - File Corel luu dau do trong may tinh cu, khong tim thay.
+  Buoc 3 - Phai lam lai rap tu dau, mat thoi gian va chi phi.
+  Buoc 4 - Khach hang that vong vi cong ty khong luu thong tin cu.
+
+Diem dau: Mat file thiet ke. Phai lam lai tu dau. Mat khach hang cu.
+
+Khi ap dung Joly AI:
+  Buoc 1 - Toan bo file Corel, Illustrator, thong so form quan ao (co, vai, eo, dai tay theo tung size) duoc luu trong Customer Profile tren he thong Joly.
+  Buoc 2 - 1 nam sau, truoc mua He Giai Cup phong trao, Joly chu dong gui tin nhan cho Captain cua doi bong: "Anh Tung oi, mau Cup Sai Gon 2024 cua doi anh bon em nang cap chat vai moi sieu mat, anh muon lam ao giai nam nay chi can Say Yes, Joly len don tu dong nhe!".
+  Buoc 3 - Anh Tung tra loi "OK, nhung doi mau do nhe". Joly tu dong: Lay rap cu ra, doi mau thanh do. Tinh lai BOM voi chat vai moi. Xuat bao gia moi gui anh Tung xac nhan.
+  Buoc 4 - Anh Tung duyet, Joly tao don hang va day vao quy trinh san xuat tu dong.
+
+KPI do luong:
+  - Khong bao gio mat file thiet ke vi luu tren he thong dam may.
+  - Chu dong cham soc khach hang cu, tang ty le quay lai (Retention Rate).
+  - Thoi gian len don re-order giam tu 2 ngay xuong con 5 phut.
+
+
+======================================================================
+TONG KET: 3 TRU COT GIA TRI CUA JOLY AI XUYEN SUOT 7 NGANH
+======================================================================
+
+1. LANG NGHE QUA NGON NGU TU NHIEN (Natural Input)
+Nguoi van hanh, nhan vien, cu dan, dai ly khong can hoc cach dung phan mem phuc tap. Ho chi can Nhan Tin, Doc Giong Noi, Chup Anh. Joly hieu va hanh dong.
+
+2. HANH DONG NGAM (Hidden Engine)
+Joly dung o giua xu ly moi su lon xon: Bien tin nhan hon don thanh Don hang. Bien anh chup thanh Bao cao nghiem thu. Bien so do tay thanh Lenh san xuat. Bien cuoc goi bao su co thanh Task co theo doi. Tat ca dien ra tu dong ma nguoi dung khong can biet co bao nhieu buoc phia sau.
+
+3. PHAN HOI LAP TUC (Realtime Output)
+Ket xuat tu dong Bao cao moi Toi, moi Ngay, moi Tuan gui thang Cap quan ly. Canh bao bat thuong ngay khi xay ra, khong doi cuoi thang. Ket qua: Tiet kiem hang ngan gio lao dong quan tri vo hinh moi thang.
+
+
+Het bao cao.
